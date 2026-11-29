@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.cover && project.coverStyle !== "browser" && (
         <Image src={project.cover} alt={`Screenshot of ${project.title}`} width={1600} height={1000} className="mt-12 w-full border border-line" />
       )}
-      <div className="prose-case mt-4 max-w-[65ch]" dangerouslySetInnerHTML={{ __html: project.html }} />
+      <div className="prose-case mt-4" dangerouslySetInnerHTML={{ __html: project.html }} />
     </article>
   );
 }

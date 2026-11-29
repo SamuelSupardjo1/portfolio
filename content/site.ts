@@ -32,9 +32,11 @@ export const site = {
       school: "Universitas Tarumanagara",
       program: "B.Sc. Informatics Engineering",
       years: "2023 – 2027",
+      logo: "/logos/untar.png", // logo sekolah/kampus; kosongkan = inisial
       progress: { start: "2023-08", end: "2027-07" },
-      image: "/experience/bem-fti/full-board.jpg",
-      alt: "The BEM FTI UNTAR board on the lawn in front of the Universitas Tarumanagara campus",
+      image: "/photos/untar-cti-visit.jpg",
+      alt: "FTI UNTAR students in red university jackets with the BEM FTI UNTAR x CTI Group company visit banner",
+      imageHref: "/experience/bem-fti",
       links: [
         { label: "Undergraduate thesis: Concepta", href: "/projects/concepta" },
         { label: "Head of Public Relations, BEM FTI UNTAR", href: "/experience/bem-fti" },
@@ -45,8 +47,9 @@ export const site = {
       school: "SMA San Marino",
       program: "High school",
       years: "2020 – 2023",
-      image: "/photos/san-marino-students.jpg",
-      alt: "Samuel with a large group of SMA San Marino student leaders after his 2026 talk",
+      logo: "/logos/san-marino.svg",
+      image: "/photos/san-marino-trip.jpg",
+      alt: "Samuel with SMA San Marino classmates under a garden arch on a school trip",
       highlights: [
         "Event Coordinator, live-in programme in Central Java (Oct 2022)",
         "Chief Executive, class meeting (Dec 2022)",

@@ -40,3 +40,5 @@ I ran Game Night (November 2024) from planning to the day itself: budget, logist
 ## Vice Coordinator of Partnership, I/O Festival 2024
 
 Built the partnership plan for the faculty's festival, managed sponsors, partners, and vendors, and led the negotiations on partnership agreements.
+
+![The I/O Festival 2024 crew on stage behind the I/O FESTIVAL letters](/experience/bem-fti/io-festival.jpg)

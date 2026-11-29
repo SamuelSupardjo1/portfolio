@@ -38,8 +38,8 @@ export default async function ExperiencePage({ params }: Props) {
       <h1 className="mt-3 text-5xl">{e.role}</h1>
       <p className="mt-3 text-lg font-medium">{e.org}</p>
       <p className="mt-6 text-lg text-ink-2">{e.summary}</p>
-      {e.image && <Image src={e.image} alt={e.alt} width={1600} height={1200} priority className="mt-12 h-auto max-h-[40rem] w-auto max-w-full border border-line" />}
-      <div className="prose-case mt-4 max-w-[65ch]" dangerouslySetInnerHTML={{ __html: e.html }} />
+      {e.image && <Image src={e.image} alt={e.alt} width={1600} height={1200} priority className="mx-auto mt-12 block h-auto max-h-[40rem] w-auto max-w-full border border-line" />}
+      <div className="prose-case mt-4" dangerouslySetInnerHTML={{ __html: e.html }} />
     </article>
   );
 }

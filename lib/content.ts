@@ -34,8 +34,10 @@ const siteSchema = z.object({
       program: z.string(),
       years: z.string(),
       progress: z.object({ start: ym, end: ym }).optional(),
+      logo: z.string().optional(),
       image: z.string().optional(),
       alt: z.string().default(""),
+      imageHref: z.string().optional(),
       highlights: z.array(z.string()).default([]),
       links: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })).default([]),
     }),
@@ -81,7 +83,7 @@ export const stats = parse(
   "content/stats.ts",
 );
 export const focus = parse(
-  z.array(z.object({ title: z.string(), body: z.string(), image: z.string().optional(), alt: z.string().default(""), fit: z.enum(["cover", "contain"]).default("cover") })),
+  z.array(z.object({ title: z.string(), body: z.string(), image: z.string().optional(), alt: z.string().default(""), fit: z.enum(["cover", "contain"]).default("cover"), href: z.string().optional() })),
   rawFocus,
   "content/focus.ts",
 );
@@ -96,7 +98,7 @@ const parsedSkills = parse(
   "content/skills.ts",
 );
 export const events = parse(
-  z.array(z.object({ date: ym.optional(), title: z.string(), detail: z.string(), image: z.string().optional(), alt: z.string().default(""), link: optionalUrl.optional() })),
+  z.array(z.object({ date: ym.optional(), title: z.string(), detail: z.string(), image: z.string().optional(), alt: z.string().default(""), link: optionalUrl.optional(), page: z.string().startsWith("/").optional() })),
   rawEvents,
   "content/events.ts",
 ).sort((a, b) => (b.date ? toMonthIndex(b.date) : -1) - (a.date ? toMonthIndex(a.date) : -1));

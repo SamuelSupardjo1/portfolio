@@ -62,18 +62,22 @@
   .link {
     @apply underline decoration-line decoration-1 underline-offset-4 transition-colors duration-150 hover:text-pen hover:decoration-pen;
   }
+  /* Text keeps a readable line length; images use the full article width and sit in the centre. */
   .prose-case h2 {
-    @apply text-2xl mt-12 mb-4;
+    @apply text-2xl mt-12 mb-4 max-w-[65ch];
   }
   .prose-case p,
   .prose-case ul {
-    @apply mb-4 text-ink-2;
+    @apply mb-4 max-w-[65ch] text-ink-2;
   }
   .prose-case ul {
     @apply list-disc pl-5 space-y-2;
   }
   .prose-case img {
-    @apply my-8 h-auto max-h-[40rem] max-w-full border border-line;
+    @apply mx-auto my-8 block h-auto max-h-[40rem] w-auto max-w-full border border-line;
+  }
+  .prose-case p:has(> img) {
+    @apply max-w-none;
   }
   /* Images written on consecutive lines (one paragraph) become a two-column gallery. */
   /* Photos keep their own shape (portrait stays portrait); pair photos of the same orientation. */

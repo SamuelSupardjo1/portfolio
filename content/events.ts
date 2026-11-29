@@ -49,6 +49,7 @@ export const events = [
     detail: 'Led the event team for the faculty orientation themed "Journey Together, Build Unforgettable Memories".',
     image: "/photos/welcoming-party-2024.jpg",
     alt: "BEM FTI committee group photo at the Welcoming Party 2024 photo booth",
+    page: "/experience/bem-fti", // no post: clicking the photo opens this page instead
   },
   {
     date: "2024-11",
@@ -56,6 +57,7 @@ export const events = [
     detail: "Ran planning, budgeting, and logistics for a student event with 30+ participants.",
     image: "/photos/game-night.jpg",
     alt: "Group photo of BEM FTI Game Night participants",
+    page: "/experience/bem-fti",
   },
   {
     date: "2024-10",

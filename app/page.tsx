@@ -6,6 +6,7 @@ import { Ago, Duration, StudyProgress } from "@/components/LiveTime";
 import { Section } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SkillCards } from "@/components/SkillCards";
+import { ImageLink } from "@/components/ImageLink";
 import { CopyEmail } from "@/components/CopyEmail";
 
 // "present" durations are computed at build; refresh daily so they stay correct.
@@ -19,6 +20,7 @@ function Marked({ text }: { text: string }) {
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
   const s = site.sections;
+  const linkedIn = site.socials.find((so) => so.label === "LinkedIn")?.href;
 
   return (
     <>
@@ -49,7 +51,13 @@ export default function Home() {
           {site.photo && (
             // Framed like a print clipped into the notebook, so the photo's own background doesn't clash with the paper.
             <figure className="photo-in order-first w-28 rotate-2 transition-transform duration-500 ease-[var(--ease-pen)] hover:-rotate-1 hover:scale-[1.02] border border-line bg-paper-2 p-1.5 sm:w-36 lg:order-none lg:col-span-4 lg:w-full lg:max-w-xs lg:justify-self-end lg:p-3">
-              <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
+              {linkedIn ? (
+                <ImageLink href={linkedIn} label="LinkedIn" description={`${site.name} on LinkedIn`}>
+                  <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
+                </ImageLink>
+              ) : (
+                <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
+              )}
               <figcaption className="pen-note mt-3 hidden text-center text-xl lg:block">
                 {site.name}
               </figcaption>
@@ -77,9 +85,14 @@ export default function Home() {
           <ul data-stagger className="grid gap-px border border-line bg-line md:grid-cols-3">
             {focus.map((f) => (
               <li key={f.title} className="group bg-paper p-6">
-                {f.image && (
-                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className={`mb-6 aspect-[4/3] w-full border border-line ${f.fit === "contain" ? "bg-paper-2 object-contain p-2" : "object-cover"} transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]`} />
-                )}
+                {f.image &&
+                  (f.href ? (
+                    <ImageLink href={f.href} label="Read more" description={f.title} className="mb-6">
+                      <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className={`aspect-[4/3] w-full border border-line ${f.fit === "contain" ? "bg-paper-2 object-contain p-2" : "object-cover"} transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]`} />
+                    </ImageLink>
+                  ) : (
+                    <div className="mb-6"><Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className={`aspect-[4/3] w-full border border-line ${f.fit === "contain" ? "bg-paper-2 object-contain p-2" : "object-cover"} transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]`} /></div>
+                  ))}
                 <h3 className="text-2xl">{f.title}</h3>
                 <p className="mt-3 text-ink-2">{f.body}</p>
               </li>
@@ -127,7 +140,9 @@ export default function Home() {
                   </Link>
                 </div>
                 {e.image && (
-                  <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="order-first h-auto max-h-80 w-full border border-line object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-[1.03] md:order-none" />
+                  <ImageLink href={`/experience/${e.slug}`} label="Read more" description={`${e.role} at ${e.org}`} duplicate className="order-first self-start md:order-none">
+                    <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="h-auto max-h-80 w-full border border-line object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-[1.03]" />
+                  </ImageLink>
                 )}
               </li>
             ))}
@@ -136,43 +151,60 @@ export default function Home() {
       )}
 
       {events.length > 0 && (
-        <Section id="stage" copy={s.stage}>
-          <ol data-stagger className="relative ml-1.5 border-l-2 border-line pl-6 sm:pl-10">
+        <Section id="stage" copy={s.stage} reverse>
+          {/* Event tickets: photo, perforated tear line, then a stub with the date stamp. Different on purpose from the Experience timeline. */}
+          <ul data-stagger className="grid gap-6 md:grid-cols-2">
             {events.map((ev) => (
-              <li key={ev.title} className="group relative grid gap-1 py-7 first:pt-1 md:grid-cols-[11rem_1fr] md:gap-8">
-                <span aria-hidden className="absolute -left-[31px] top-8 size-3 group-first:top-2 sm:-left-[47px]">
-                  <span className="absolute inset-0 rounded-full border-2 border-pen bg-paper transition-transform duration-300 group-hover:scale-150" />
-                </span>
-                <p className="text-sm tabular-nums text-ink-2">
-                  {ev.date ? (
-                    <>
-                      {formatMonth(ev.date)}
-                      <br />
-                      <span className="text-xs">
-                        <Ago ym={ev.date} />
-                      </span>
-                    </>
+              <li key={ev.title}>
+                <article className="group relative flex h-full flex-col border border-line bg-paper transition-all duration-300 ease-[var(--ease-pen)] hover:-translate-y-1 hover:rotate-[0.6deg] hover:border-ink">
+                  {ev.image ? (
+                    ev.link || ev.page ? (
+                      <ImageLink href={(ev.link || ev.page)!} label={ev.link ? "Read the post" : "Read more"} description={ev.title} duplicate={!!ev.link} className="overflow-hidden">
+                        <Image src={ev.image} alt={ev.alt} width={1200} height={800} sizes="(min-width: 1024px) 28rem, (min-width: 768px) 45vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-[var(--ease-pen)] group-hover:scale-105" />
+                      </ImageLink>
+                    ) : (
+                      <div className="overflow-hidden"><Image src={ev.image} alt={ev.alt} width={1200} height={800} sizes="(min-width: 1024px) 28rem, (min-width: 768px) 45vw, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-[var(--ease-pen)] group-hover:scale-105" /></div>
+                    )
                   ) : (
-                    "Various dates"
-                  )}
-                </p>
-                <div>
-                  <h3 className="text-xl">{ev.title}</h3>
-                  <p className="mt-1 max-w-[65ch] text-ink-2">{ev.detail}</p>
-                  {ev.link && (
-                    <a href={ev.link} target="_blank" rel="noreferrer" className="link mt-2 inline-block text-sm">
-                      Read the post <span aria-hidden>↗</span>
-                    </a>
-                  )}
-                  {ev.image && (
-                    <div className="mt-4 max-w-xl overflow-hidden border border-line">
-                      <Image src={ev.image} alt={ev.alt} width={1200} height={800} sizes="(min-width: 1024px) 36rem, 100vw" className="aspect-[3/2] w-full object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-[1.03]" />
+                    <div aria-hidden className="grid aspect-[3/2] place-items-center bg-paper-2">
+                      <span className="pen-note text-4xl">On stage</span>
                     </div>
                   )}
-                </div>
+                  {/* tear line with notches */}
+                  <div aria-hidden className="relative h-0 border-t-2 border-dashed border-line">
+                    <span className="absolute -left-[9px] -top-[9px] size-4 rounded-full border border-line bg-paper [clip-path:inset(0_0_0_50%)]" />
+                    <span className="absolute -right-[9px] -top-[9px] size-4 rounded-full border border-line bg-paper [clip-path:inset(0_50%_0_0)]" />
+                  </div>
+                  <div className="flex flex-1 gap-5 p-5">
+                    <div className="flex w-16 shrink-0 flex-col items-center justify-center border-r-2 border-dashed border-line pr-5 text-center">
+                      {ev.date ? (
+                        <>
+                          <span className="text-xs uppercase tracking-[0.14em] text-pen">{formatMonth(ev.date).split(" ")[0]}</span>
+                          <span className="font-display text-2xl font-semibold leading-none tabular-nums">{ev.date.slice(0, 4)}</span>
+                        </>
+                      ) : (
+                        <span className="text-xs uppercase tracking-[0.14em] text-pen">Various</span>
+                      )}
+                    </div>
+                    <div className="flex min-w-0 flex-col">
+                      {ev.date && (
+                        <p className="eyebrow">
+                          <Ago ym={ev.date} />
+                        </p>
+                      )}
+                      <h3 className="mt-1 text-xl leading-snug">{ev.title}</h3>
+                      <p className="mt-2 text-sm text-ink-2">{ev.detail}</p>
+                      {ev.link && (
+                        <a href={ev.link} target="_blank" rel="noreferrer" className="link mt-auto inline-block pt-3 text-sm">
+                          Read the post <span aria-hidden>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
               </li>
             ))}
-          </ol>
+          </ul>
         </Section>
       )}
 
@@ -214,15 +246,33 @@ export default function Home() {
 
       {site.education.length > 0 && (
         <Section id="education" copy={s.education}>
-          <ol data-stagger className="space-y-6">
+          {/* Side by side: photo on top, the institution's logo pinned over its bottom edge like a badge. */}
+          <ol data-stagger className="grid items-stretch gap-6 md:grid-cols-2">
             {site.education.map((ed) => (
-              <li key={ed.school} className={`group border border-line ${ed.image ? "grid md:grid-cols-[1.1fr_1fr]" : ""}`}>
-                {ed.image && (
-                  <div className="overflow-hidden border-b border-line md:border-b-0 md:border-r">
-                    <Image src={ed.image} alt={ed.alt} width={1200} height={800} sizes="(min-width: 768px) 30rem, 100vw" className="h-full max-h-96 w-full object-cover transition-transform duration-700 ease-[var(--ease-pen)] group-hover:scale-105" />
+              <li key={ed.school} className="group flex flex-col border border-line bg-paper">
+                <div className="relative">
+                  {ed.image && (
+                    <div className="overflow-hidden border-b border-line">
+                      {ed.imageHref ? (
+                        <ImageLink href={ed.imageHref} label={ed.imageHref.startsWith("http") ? "Read the post" : "Read more"} description={ed.school}>
+                          <Image src={ed.image} alt={ed.alt} width={1200} height={800} sizes="(min-width: 768px) 30rem, 100vw" className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[var(--ease-pen)] group-hover:scale-105" />
+                        </ImageLink>
+                      ) : (
+                        <Image src={ed.image} alt={ed.alt} width={1200} height={800} sizes="(min-width: 768px) 30rem, 100vw" className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[var(--ease-pen)] group-hover:scale-105" />
+                      )}
+                    </div>
+                  )}
+                  <div className={`${ed.image ? "absolute -bottom-10 left-6" : "ml-6 mt-6"} grid size-20 place-items-center border border-line bg-paper p-2 transition-transform duration-300 ease-[var(--ease-pen)] group-hover:-rotate-3`}>
+                    {ed.logo ? (
+                      <Image src={ed.logo} alt={`${ed.school} logo`} width={160} height={160} unoptimized={ed.logo.endsWith(".svg")} className="h-full w-full object-contain" />
+                    ) : (
+                      <span aria-hidden className="font-display text-2xl font-bold text-pen">
+                        {ed.school.replace(/^SMA\s+/, "").split(" ").map((w) => w[0]).join("").slice(0, 2)}
+                      </span>
+                    )}
                   </div>
-                )}
-                <div className="flex flex-col p-6 md:p-8">
+                </div>
+                <div className={`flex flex-1 flex-col p-6 md:p-8 ${ed.image ? "pt-14 md:pt-14" : ""}`}>
                   <p className="eyebrow tabular-nums">{ed.years}</p>
                   <h3 className="mt-2 text-3xl">{ed.school}</h3>
                   <p className="mt-1 text-ink-2">{ed.program}</p>
@@ -241,8 +291,9 @@ export default function Home() {
                       ))}
                     </ul>
                   )}
+                  {ed.links.length > 0 && <div className="h-6 shrink-0" aria-hidden />}
                   {ed.links.length > 0 && (
-                    <ul className="mt-6 divide-y divide-line border-t border-line text-sm md:mt-auto">
+                    <ul className="mt-auto divide-y divide-line border-t border-line text-sm">
                       {ed.links.map((l) => (
                         <li key={l.href}>
                           <Link href={l.href} className="group/link flex min-h-11 items-center justify-between gap-4 py-2 transition-colors duration-150 hover:text-pen">
