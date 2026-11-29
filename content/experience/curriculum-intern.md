@@ -6,7 +6,6 @@ I worked on two teams at once: the curriculum team that writes the lessons, and 
 - Wrote new lesson material and tightened unclear explanations.
 - Used classroom feedback from teachers to decide which lessons to fix first.
 
-![A platformer game built in Construct for a game development lesson](/experience/curriculum-intern/platformer-game.jpg)
 ![Lesson editor in the curriculum system with the game development lessons](/experience/curriculum-intern/lesson-editor.jpg)
 
 ## Software

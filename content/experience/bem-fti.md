@@ -26,7 +26,7 @@ I led two benchmarking visits with other universities' student boards: BEM Fasil
 
 I ran Game Night (November 2024) from planning to the day itself: budget, logistics, creative direction, and delegating to a cross-division team. More than **30 participants** came.
 
-![Samuel speaking at a BEM FTI event](/experience/bem-fti/speaking.jpg)
+![Game Night participants at BEM FTI UNTAR](/photos/game-night.jpg)
 
 ## Head of Event Division
 

@@ -7,7 +7,7 @@ I teach coding at three Timedoor Academy branches (PIK, Cengkareng, and Tanjung 
 - Write progress reports and meet parents at Parent-Teacher Meetings.
 
 ![Samuel with a student and parent at a Parent-Teacher Meeting](/experience/programming-teacher/parent-meeting.jpg)
-![A student in a graduation gown holding a Timedoor certificate next to Samuel](/experience/programming-teacher/graduation.jpg)
+![Samuel with the Timedoor teaching team under a sign reading Don't Just Play a Game, Make One](/experience/programming-teacher/team-sign.jpg)
 
 ![The Timedoor Academy Cengkareng teachers](/experience/programming-teacher/cengkareng-teachers.jpg)
 

@@ -5,7 +5,7 @@ I was on Universitas Tarumanagara's marketing team, introducing the university t
 - Worked with the rest of the team to keep each event running smoothly.
 
 ![Students filling in forms at an UNTAR booth in a school hall](/experience/marketing-untar/open-booth.jpg)
-![The UNTAR team with high school students at a booth](/experience/marketing-untar/booth-team.jpg)
+![Samuel presenting UNTAR study programmes to a high school class](/experience/marketing-untar/presenting.jpg)
 
 ![Selfie with a high school class after a presentation](/experience/marketing-untar/class-visit.jpg)
 ![Students at the UNTAR early bird scholarship booth](/experience/marketing-untar/scholarship-booth.jpg)

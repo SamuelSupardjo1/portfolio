@@ -5,5 +5,4 @@ I tutored students one-on-one and in small groups at Study Lounge.
 - Kept sessions interactive so students asked questions and worked problems themselves.
 - Tracked each student's progress and focused extra help where they were stuck.
 
-![Study Lounge tutors at a teachers' gathering](/experience/study-lounge/tutors-gathering.jpg)
 ![Samuel with the team at the grand opening of a new Study Lounge branch](/experience/study-lounge/branch-opening.jpg)
