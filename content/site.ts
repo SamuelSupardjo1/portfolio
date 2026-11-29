@@ -19,6 +19,12 @@ export const site = {
     { label: "Instagram", href: "" },
     { label: "Behance", href: "" },
   ],
+  // Ditampilkan di section Contact sebagai "Good reasons to write". Kosongkan [] untuk menyembunyikan.
+  contactTopics: [
+    "Software engineering and EdTech product roles",
+    "Coding workshops and teacher training for schools",
+    "MC or speaking at tech and education events",
+  ],
   education: [
     { school: "Universitas Tarumanagara", program: "B.Sc. Informatics Engineering", years: "2023 – 2027" },
     { school: "SMA San Marino", program: "High school", years: "2020 – 2023" },
@@ -30,7 +36,7 @@ export const site = {
     approach: { title: "How I work", subtitle: "Three skills I use together.", note: "Same person, three hats." },
     toolkit: { title: "Toolkit", subtitle: "Tools I use regularly, grouped by what they are for.", note: "" },
     stage: { title: "On stage", subtitle: "Events I have hosted or led.", note: "" },
-    contact: { title: "Get in touch", subtitle: "Email is the fastest way to reach me.", note: "" },
+    contact: { title: "Get in touch", subtitle: "Email is the fastest way to reach me.", note: "Say hello" },
   },
   seo: {
     title: "Samuel Supardjo · Developer & programming educator",

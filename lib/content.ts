@@ -27,6 +27,7 @@ const siteSchema = z.object({
   photo: z.string(),
   url: z.url(),
   socials: z.array(z.object({ label: z.string(), href: optionalUrl })),
+  contactTopics: z.array(z.string()).default([]),
   education: z.array(z.object({ school: z.string(), program: z.string(), years: z.string() })),
   sections: z.object({
     work: section,

@@ -4,6 +4,7 @@ import { site, stats, projects, experience, focus, skills, events } from "@/lib/
 import { formatDuration, formatMonth } from "@/lib/duration";
 import { Section } from "@/components/Section";
 import { ProjectCard } from "@/components/ProjectCard";
+import { CopyEmail } from "@/components/CopyEmail";
 
 // "present" durations are computed at build; refresh daily so they stay correct.
 export const revalidate = 86400;
@@ -196,22 +197,60 @@ export default function Home() {
       )}
 
       <Section id="contact" copy={s.contact}>
-        {site.email && (
-          <a href={`mailto:${site.email}`} className="link font-display text-2xl break-all sm:text-4xl">
-            {site.email}
-          </a>
-        )}
-        {site.socials.length > 0 && (
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-            {site.socials.map((so) => (
-              <li key={so.label}>
-                <a href={so.href} target="_blank" rel="noreferrer" className="link">
-                  {so.label} <span aria-hidden>↗</span>
+        <div className="grid gap-12 md:grid-cols-[1fr_16rem] md:gap-16">
+          <div>
+            {site.contactTopics.length > 0 && (
+              <>
+                <h3 className="eyebrow">Good reasons to write</h3>
+                <ul className="mt-4 space-y-2 text-lg">
+                  {site.contactTopics.map((t) => (
+                    <li key={t} className="flex gap-3">
+                      <span aria-hidden className="text-pen">–</span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {site.email && (
+              <div className="mt-12 border-t border-line pt-8">
+                <a href={`mailto:${site.email}`} className="link font-display text-2xl break-all sm:text-4xl">
+                  {site.email}
                 </a>
-              </li>
-            ))}
-          </ul>
-        )}
+                <div className="mt-8 flex flex-wrap gap-4">
+                  <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center bg-ink px-6 text-paper transition-colors duration-150 hover:bg-pen">
+                    Send an email <span aria-hidden className="ml-2">→</span>
+                  </a>
+                  <CopyEmail email={site.email} />
+                </div>
+              </div>
+            )}
+          </div>
+          <div>
+            {site.socials.length > 0 && (
+              <>
+                <h3 className="eyebrow">Elsewhere</h3>
+                <ul className="mt-4 divide-y divide-line border-y border-line">
+                  {site.socials.map((so) => (
+                    <li key={so.label}>
+                      <a href={so.href} target="_blank" rel="noreferrer" className="group block min-h-11 py-3">
+                        <span className="block font-medium transition-colors duration-150 group-hover:text-pen">{so.label}</span>
+                        <span className="block text-sm break-all text-ink-2">
+                          {so.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")} <span aria-hidden>↗</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="mt-6 text-sm text-ink-2">
+              {site.location}
+              <br />
+              Jakarta time (WIB, UTC+7)
+            </p>
+          </div>
+        </div>
       </Section>
     </>
   );
