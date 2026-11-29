@@ -25,15 +25,42 @@ export const site = {
     "Coding workshops and teacher training for schools",
     "MC or speaking at tech and education events",
   ],
+  // Section Education. "progress" (opsional) = bulan mulai & perkiraan lulus ("YYYY-MM"); bar dan "Year X of Y"
+  // dihitung dari jam pengunjung. "links" mengarah ke halaman di situs ini. Semua field selain school/program/years boleh dihapus.
   education: [
-    { school: "Universitas Tarumanagara", program: "B.Sc. Informatics Engineering", years: "2023 – 2027" },
-    { school: "SMA San Marino", program: "High school", years: "2020 – 2023" },
+    {
+      school: "Universitas Tarumanagara",
+      program: "B.Sc. Informatics Engineering",
+      years: "2023 – 2027",
+      progress: { start: "2023-08", end: "2027-07" },
+      image: "/experience/bem-fti/full-board.jpg",
+      alt: "The BEM FTI UNTAR board on the lawn in front of the Universitas Tarumanagara campus",
+      links: [
+        { label: "Undergraduate thesis: Concepta", href: "/projects/concepta" },
+        { label: "Head of Public Relations, BEM FTI UNTAR", href: "/experience/bem-fti" },
+        { label: "Marketing team, Universitas Tarumanagara", href: "/experience/marketing-untar" },
+      ],
+    },
+    {
+      school: "SMA San Marino",
+      program: "High school",
+      years: "2020 – 2023",
+      image: "/photos/san-marino-students.jpg",
+      alt: "Samuel with a large group of SMA San Marino student leaders after his 2026 talk",
+      highlights: [
+        "Event Coordinator, live-in programme in Central Java (Oct 2022)",
+        "Chief Executive, class meeting (Dec 2022)",
+        "Master of Ceremonies, school Christmas celebration (Dec 2022)",
+      ],
+      links: [{ label: "Invited back as a speaker in 2025 and 2026", href: "/#stage" }],
+    },
   ],
   // Judul tiap section. "note" adalah catatan kecil bergaya coretan guru di margin; kosongkan kalau tidak perlu.
   sections: {
     work: { title: "Selected work", subtitle: "Things I designed, built, and shipped.", note: "Start here." },
     experience: { title: "Experience", subtitle: "Where I have worked and what I was responsible for.", note: "" },
     approach: { title: "How I work", subtitle: "Three skills I use together.", note: "Same person, three hats." },
+    education: { title: "Education", subtitle: "Where I study, and what I did beyond class.", note: "Class of 2027" },
     toolkit: { title: "Toolkit", subtitle: "Tools I use regularly, grouped by what they are for.", note: "" },
     stage: { title: "On stage", subtitle: "Events I have hosted or led.", note: "" },
     contact: { title: "Get in touch", subtitle: "Email is the fastest way to reach me.", note: "Say hello" },

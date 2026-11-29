@@ -76,11 +76,12 @@
     @apply my-8 h-auto max-h-[40rem] max-w-full border border-line;
   }
   /* Images written on consecutive lines (one paragraph) become a two-column gallery. */
+  /* Photos keep their own shape (portrait stays portrait); pair photos of the same orientation. */
   .prose-case p:has(> img + img) {
-    @apply my-8 grid gap-4 sm:grid-cols-2;
+    @apply my-8 grid items-start gap-4 sm:grid-cols-2;
   }
   .prose-case p:has(> img + img) img {
-    @apply my-0 aspect-[4/3] w-full object-cover;
+    @apply my-0 max-h-none w-full;
   }
   .prose-case strong {
     @apply text-ink font-semibold;
@@ -123,6 +124,19 @@
   animation: wiggle 700ms var(--ease-pen) 500ms both;
 }
 
+/* Degree progress bar fills in when its card scrolls into view. */
+.study-bar {
+  transform-origin: 0 50%;
+}
+.is-in .study-bar {
+  animation: bar-fill 1400ms var(--ease-pen) 300ms both;
+}
+@keyframes bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* Reading progress bar: CSS scroll-driven animation, simply absent where unsupported. */
 .scroll-progress {
   position: fixed;
@@ -137,6 +151,23 @@
   .scroll-progress {
     animation: grow-x auto linear both;
     animation-timeline: scroll(root);
+  }
+}
+
+/* Toolkit ID cards: each row glides left to right, pauses on hover or keyboard focus. */
+.skill-track {
+  animation: skill-glide linear infinite;
+}
+.skill-row:hover .skill-track,
+.skill-row:focus-within .skill-track {
+  animation-play-state: paused;
+}
+@keyframes skill-glide {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 
@@ -184,6 +215,20 @@
     transform: none;
   }
   .scroll-progress {
+    display: none;
+  }
+  /* No gliding: show each card once, inside the page width, wrapping onto new lines (no scrollbar). */
+  .skill-row {
+    overflow: visible;
+    mask-image: none;
+    padding-inline: max(1.25rem, calc((100% - 72rem) / 2 + 2rem));
+  }
+  .skill-track {
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 1rem;
+  }
+  .skill-track > [aria-hidden] {
     display: none;
   }
 }

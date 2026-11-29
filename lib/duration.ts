@@ -27,3 +27,15 @@ export function formatMonth(ym: string): string {
   const [y, m] = ym.split("-").map(Number);
   return `${MONTHS[m - 1]} ${y}`;
 }
+
+export function currentMonthIndex(now: Date = new Date()): number {
+  return now.getFullYear() * 12 + now.getMonth();
+}
+
+/** "This month", "3 mos ago", "1 yr 2 mos ago", or "Upcoming" for a future month. */
+export function formatAgo(ym: string, nowIndex: number = currentMonthIndex()): string {
+  const diff = nowIndex - toMonthIndex(ym);
+  if (diff < 0) return "Upcoming";
+  if (diff === 0) return "This month";
+  return `${formatDuration(diff)} ago`;
+}

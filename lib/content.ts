@@ -9,7 +9,7 @@ import { experience as rawExperience } from "@/content/experience";
 import { focus as rawFocus } from "@/content/focus";
 import { skills as rawSkills } from "@/content/skills";
 import { events as rawEvents } from "@/content/events";
-import { monthsBetween, toMonthIndex } from "@/lib/duration";
+import { toMonthIndex } from "@/lib/duration";
 
 // Validation runs at build time: a typo in content/ fails the build with a readable message.
 const optionalUrl = z.union([z.literal(""), z.url()]);
@@ -28,12 +28,24 @@ const siteSchema = z.object({
   url: z.url(),
   socials: z.array(z.object({ label: z.string(), href: optionalUrl })),
   contactTopics: z.array(z.string()).default([]),
-  education: z.array(z.object({ school: z.string(), program: z.string(), years: z.string() })),
+  education: z.array(
+    z.object({
+      school: z.string(),
+      program: z.string(),
+      years: z.string(),
+      progress: z.object({ start: ym, end: ym }).optional(),
+      image: z.string().optional(),
+      alt: z.string().default(""),
+      highlights: z.array(z.string()).default([]),
+      links: z.array(z.object({ label: z.string(), href: z.string().startsWith("/") })).default([]),
+    }),
+  ),
   sections: z.object({
     work: section,
     experience: section,
     approach: section,
     toolkit: section,
+    education: section,
     stage: section,
     contact: section,
   }),
@@ -73,8 +85,13 @@ export const focus = parse(
   rawFocus,
   "content/focus.ts",
 );
-export const skills = parse(
-  z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
+const parsedSkills = parse(
+  z.array(
+    z.object({
+      group: z.string(),
+      items: z.array(z.object({ name: z.string().min(1), icon: z.string().optional() })),
+    }),
+  ),
   rawSkills,
   "content/skills.ts",
 );
@@ -97,7 +114,7 @@ export const experience = parsedExperience
   .map((e) => {
     const file = path.join(experienceDir, `${e.slug}.md`);
     const html = fs.existsSync(file) ? renderMarkdown(fs.readFileSync(file, "utf8")) : "";
-    return { ...e, months: monthsBetween(e.start, e.end), html };
+    return { ...e, html };
   })
   .sort((a, b) => toMonthIndex(b.start) - toMonthIndex(a.start));
 
@@ -134,3 +151,5 @@ export const projects: Project[] = fs
   .sort((a, b) => a.order - b.order);
 
 export const linkLabels: Record<string, string> = { live: "Live site", repo: "Source code", figma: "Design file", paper: "Paper", post: "LinkedIn post", video: "Demo video" };
+
+export const skills = parsedSkills;

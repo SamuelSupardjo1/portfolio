@@ -1,6 +1,7 @@
 BEM FTI is the student executive board of UNTAR's Faculty of Information Technology. As Head of Public Relations I led the PR team: planning the board's communication, handling internal and external relations, and running events. I also led several events myself during the term.
 
 ![The BEM FTI UNTAR board in front of the faculty building](/experience/bem-fti/full-board.jpg)
+
 ![The public relations team](/experience/bem-fti/pr-team.jpg)
 
 ## Head of Sponsorship, Desa Binaan 2025
@@ -27,6 +28,7 @@ I led two benchmarking visits with other universities' student boards: BEM Fasil
 I ran Game Night (November 2024) from planning to the day itself: budget, logistics, creative direction, and delegating to a cross-division team. More than **30 participants** came.
 
 ![Game Night participants at BEM FTI UNTAR](/photos/game-night.jpg)
+![Samuel speaking into a microphone at a BEM FTI event](/experience/bem-fti/speaking.jpg)
 
 ## Head of Event Division
 

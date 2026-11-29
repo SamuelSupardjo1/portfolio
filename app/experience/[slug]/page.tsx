@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { experience } from "@/lib/content";
-import { formatDuration, formatMonth } from "@/lib/duration";
+import { formatMonth } from "@/lib/duration";
+import { Duration } from "@/components/LiveTime";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,12 +33,12 @@ export default async function ExperiencePage({ params }: Props) {
         ← Back to experience
       </Link>
       <p className="eyebrow mt-10 tabular-nums">
-        {formatMonth(e.start)} – {formatMonth(e.end)} · {formatDuration(e.months)}
+        {formatMonth(e.start)} – {formatMonth(e.end)} · <Duration start={e.start} end={e.end} />
       </p>
       <h1 className="mt-3 text-5xl">{e.role}</h1>
       <p className="mt-3 text-lg font-medium">{e.org}</p>
       <p className="mt-6 text-lg text-ink-2">{e.summary}</p>
-      {e.image && <Image src={e.image} alt={e.alt} width={1600} height={1200} priority className="mt-12 h-auto w-full border border-line" />}
+      {e.image && <Image src={e.image} alt={e.alt} width={1600} height={1200} priority className="mt-12 h-auto max-h-[40rem] w-auto max-w-full border border-line" />}
       <div className="prose-case mt-4 max-w-[65ch]" dangerouslySetInnerHTML={{ __html: e.html }} />
     </article>
   );

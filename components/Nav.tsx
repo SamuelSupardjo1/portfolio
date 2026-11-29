@@ -2,9 +2,10 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 
 const links = [
-  { href: "/#work", label: "Work" },
+  { href: "/#approach", label: "How I work", wide: true },
   { href: "/#experience", label: "Experience" },
-  { href: "/#approach", label: "Approach", wide: true },
+  { href: "/#stage", label: "On stage", wide: true },
+  { href: "/#work", label: "Work" },
   { href: "/#contact", label: "Contact" },
 ];
 

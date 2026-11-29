@@ -30,8 +30,8 @@ export const experience = [
     end: "present",
     role: "Programming Teacher",
     slug: "programming-teacher",
-    image: "/experience/programming-teacher.jpg",
-    alt: "Samuel with a student in a graduation gown holding a Timedoor certificate of completion",
+    image: "/experience/programming-teacher/school-workshop-teaching.jpg",
+    alt: "Samuel teaching a school coding workshop in front of a projector screen",
     org: "Timedoor Academy",
     summary:
       "I teach coding to students from primary school to adults at three branches, run trial classes, write progress reports, and meet with parents.",
@@ -62,8 +62,8 @@ export const experience = [
     end: "2025-07",
     role: "Head of Public Relations",
     slug: "bem-fti",
-    image: "/experience/bem-fti.jpg",
-    alt: "Samuel speaking into a microphone at a BEM FTI UNTAR event",
+    image: "/experience/bem-fti/humas.jpeg",
+    alt: "The BEM FTI UNTAR public relations team in front of the Tarumanagara sign",
     org: "BEM FTI UNTAR",
     summary: "Led the PR team of the faculty's student executive board.",
     highlights: [
