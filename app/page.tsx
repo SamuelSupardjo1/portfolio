@@ -51,7 +51,7 @@ export default function Home() {
             <figure className="photo-in order-first w-28 rotate-2 transition-transform duration-500 ease-[var(--ease-pen)] hover:-rotate-1 hover:scale-[1.02] border border-line bg-paper-2 p-1.5 sm:w-36 lg:order-none lg:col-span-4 lg:w-full lg:max-w-xs lg:justify-self-end lg:p-3">
               <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
               <figcaption className="pen-note mt-3 hidden text-center text-xl lg:block">
-                {site.name.split(" ")[0]}, {site.location.split(",")[0]}
+                {site.name}
               </figcaption>
             </figure>
           )}
