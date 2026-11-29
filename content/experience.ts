@@ -1,0 +1,88 @@
+// Format tanggal "YYYY-MM". Untuk pekerjaan yang masih berjalan, isi end: "present".
+// Durasi dihitung otomatis. Urutan di situs: yang terbaru di atas.
+// "image" opsional (taruh di public/experience/), "alt" = deskripsi foto.
+export const experience = [
+  {
+    start: "2026-08",
+    end: "present",
+    role: "Teacher Trainer",
+    image: "/experience/teacher-trainer.jpg",
+    alt: "Opening slide of a Timedoor teacher training session, Understanding the Learning Journey day 2",
+    org: "Timedoor Academy",
+    summary:
+      "I review new teachers' demo lessons, assignments, and exams, then give feedback on both the code and the teaching before they start teaching students.",
+  },
+  {
+    start: "2026-01",
+    end: "2026-07",
+    role: "Curriculum Assistant & Product Development Intern",
+    image: "/experience/curriculum-intern.jpg",
+    alt: "Lesson editor in the Timedoor curriculum system showing game development lessons",
+    org: "Timedoor Academy",
+    summary:
+      "Revised programming modules based on classroom feedback. Designed the workflow and PostgreSQL schema for the internal attendance system and built features across React, Express, and PostgreSQL.",
+  },
+  {
+    start: "2025-03",
+    end: "present",
+    role: "Programming Teacher",
+    image: "/experience/programming-teacher.jpg",
+    alt: "Samuel with the Timedoor teaching team under a sign reading Don't Just Play a Game, Make One",
+    org: "Timedoor Academy",
+    summary:
+      "I teach coding to students from primary school to adults at three branches, run trial classes, write progress reports, and meet with parents.",
+  },
+  {
+    start: "2025-03",
+    end: "present",
+    role: "Chief Marketing Officer",
+    image: "/experience/alleyway-muse.jpg",
+    alt: "Iced coffee being poured in an Alleyway Muse promotional video",
+    org: "Alleyway Muse",
+    summary:
+      "I own the marketing plan, content calendar, and KPI reporting, and I lead the marketing team.",
+  },
+  {
+    start: "2025-05",
+    end: "2025-08",
+    role: "Marketing Team",
+    image: "/experience/marketing-untar.jpg",
+    alt: "Samuel presenting UNTAR study programmes to a high school class",
+    org: "Universitas Tarumanagara",
+    summary: "Presented study programmes to prospective students at outreach and promotional events.",
+  },
+  {
+    start: "2024-07",
+    end: "2025-07",
+    role: "Head of Public Relations",
+    image: "/experience/bem-fti.jpg",
+    alt: "BEM FTI UNTAR board in front of the Tarumanagara sign",
+    org: "BEM FTI UNTAR",
+    summary: "Led the PR team of the faculty's student executive board.",
+    highlights: [
+      "Head of Sponsorship, Desa Binaan 2025: raised 110% of the target",
+      "Chief Executive, comparative studies with Gunadarma University and UEU",
+      "Chief Executive, Game Night (30+ participants)",
+      "Head of Event, FTI Welcoming Party 2024 and company visit to CTI Group",
+      "Vice Coordinator of Partnership, I/O Festival 2024",
+    ],
+  },
+  {
+    start: "2023-11",
+    end: "2026-01",
+    role: "Student Tutor",
+    image: "/experience/study-lounge.jpg",
+    alt: "Samuel with the Study Lounge tutors",
+    org: "Study Lounge",
+    summary: "Private and small-group tutoring, adapted to how each student learns.",
+  },
+  {
+    start: "2023-05",
+    end: "2023-07",
+    role: "Salesperson",
+    image: "/experience/advance-indonesia.jpg",
+    alt: "Samuel with the Advance Indonesia sales team at their massage chair booth at PRJ",
+    org: "Advance Indonesia",
+    summary: "Sold on the floor at PRJ and finished at 135% of my sales target.",
+  },
+];

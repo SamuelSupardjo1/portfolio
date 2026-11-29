@@ -1,0 +1,211 @@
+import Image from "next/image";
+import Link from "next/link";
+import { site, stats, projects, experience, focus, skills, events } from "@/lib/content";
+import { formatDuration, formatMonth } from "@/lib/duration";
+import { Section } from "@/components/Section";
+import { ProjectCard } from "@/components/ProjectCard";
+
+// "present" durations are computed at build; refresh daily so they stay correct.
+export const revalidate = 86400;
+
+/** Text between *asterisks* gets the red-pen underline. */
+function Marked({ text }: { text: string }) {
+  return text.split("*").map((part, i) => (i % 2 ? <span key={i} className="pen-mark">{part}</span> : part));
+}
+
+export default function Home() {
+  const featured = projects.filter((p) => p.featured);
+  const s = site.sections;
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 lg:pb-24 lg:pt-24">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className={site.photo ? "lg:col-span-8" : "lg:col-span-11"}>
+            <p className="eyebrow">{site.role}</p>
+            <h1 className="mt-5 text-[length:var(--text-hero)] font-medium">
+              <Marked text={site.headline} />
+            </h1>
+            <p className="mt-8 max-w-[60ch] text-lg text-ink-2">{site.intro}</p>
+            <p className="mt-4 text-sm text-ink-2">
+              {site.location}
+              {site.availability && <> · <span className="text-ink">{site.availability}</span></>}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href="#work" className="inline-flex min-h-11 items-center bg-ink px-6 text-paper transition-colors duration-150 hover:bg-pen">
+                See my work <span aria-hidden className="ml-2">↓</span>
+              </a>
+              {site.email && (
+                <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center px-2">
+                  {site.email}
+                </a>
+              )}
+            </div>
+          </div>
+          {site.photo && (
+            // Framed like a print clipped into the notebook, so the photo's own background doesn't clash with the paper.
+            <figure className="order-first w-28 rotate-2 border border-line bg-paper-2 p-1.5 sm:w-36 lg:order-none lg:col-span-4 lg:w-full lg:max-w-xs lg:justify-self-end lg:p-3">
+              <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
+              <figcaption className="pen-note mt-2 hidden text-center text-base lg:block">
+                {site.name.split(" ")[0]}, {site.location.split(",")[0]}
+              </figcaption>
+            </figure>
+          )}
+        </div>
+      </section>
+
+      {/* Proof strip */}
+      {stats.length > 0 && (
+        <section aria-label="Highlights" className="border-y border-line bg-paper-2">
+          <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 md:px-8 lg:grid-cols-4">
+            {stats.map((st) => (
+              <div key={st.label} className="flex flex-col gap-1 py-8 pr-6">
+                <dt className="text-sm text-ink-2">{st.label}</dt>
+                <dd className="order-first font-display text-4xl">{st.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {featured.length > 0 && (
+        <Section id="work" copy={s.work}>
+          <ul className="grid gap-6 md:grid-cols-2">
+            {featured.map((p, i) => (
+              <li key={p.slug} className={i === 0 && featured.length % 2 === 1 ? "md:col-span-2" : ""}>
+                <ProjectCard project={p} index={i} />
+              </li>
+            ))}
+          </ul>
+          {projects.length > featured.length && (
+            <Link href="/projects" className="link mt-8 inline-block">
+              All projects →
+            </Link>
+          )}
+        </Section>
+      )}
+
+      {experience.length > 0 && (
+        <Section id="experience" copy={s.experience}>
+          <ol className="divide-y divide-line border-y border-line">
+            {experience.map((e) => (
+              <li key={`${e.org}-${e.role}`} className="grid gap-2 py-6 md:grid-cols-[11rem_1fr_12rem] md:gap-8">
+                <p className="text-sm tabular-nums text-ink-2">
+                  {formatMonth(e.start)} – {formatMonth(e.end)}
+                  <br />
+                  <span className="text-xs">{formatDuration(e.months)}</span>
+                </p>
+                <div>
+                  <h3 className="text-xl">{e.role}</h3>
+                  <p className="text-sm font-medium">{e.org}</p>
+                  <p className="mt-2 max-w-[65ch] text-ink-2">{e.summary}</p>
+                  {e.highlights && (
+                    <ul className="mt-3 space-y-1 text-sm text-ink-2">
+                      {e.highlights.map((h) => (
+                        <li key={h} className="before:mr-2 before:text-pen before:content-['–']">
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+                {e.image && (
+                  <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="order-first aspect-[4/3] w-full border border-line object-cover md:order-none" />
+                )}
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
+      {focus.length > 0 && (
+        <Section id="approach" copy={s.approach}>
+          <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+            {focus.map((f) => (
+              <li key={f.title} className="bg-paper p-6">
+                {f.image && (
+                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className="mb-6 aspect-[4/3] w-full border border-line object-cover" />
+                )}
+                <h3 className="text-2xl">{f.title}</h3>
+                <p className="mt-3 text-ink-2">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {(skills.length > 0 || site.education.length > 0) && (
+        <Section id="toolkit" copy={s.toolkit}>
+          <div className="grid gap-8 sm:grid-cols-2">
+            {skills.map((g) => (
+              <div key={g.group}>
+                <h3 className="eyebrow">{g.group}</h3>
+                <ul className="mt-3 space-y-1">
+                  {g.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {site.education.length > 0 && (
+              <div className="sm:col-span-2">
+                <h3 className="eyebrow">Education</h3>
+                <ul className="mt-3 space-y-1">
+                  {site.education.map((ed) => (
+                    <li key={ed.school}>
+                      <span className="font-medium">{ed.school}</span> · {ed.program} · <span className="text-ink-2 tabular-nums">{ed.years}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Section>
+      )}
+
+      {events.length > 0 && (
+        <Section id="stage" copy={s.stage}>
+          <ul className="space-y-8">
+            {events.map((ev) => (
+              <li key={ev.title} className="grid gap-1 md:grid-cols-[11rem_1fr] md:gap-8">
+                <p className="text-sm tabular-nums text-ink-2">{ev.date ? formatMonth(ev.date) : ""}</p>
+                <div>
+                  <h3 className="text-xl">{ev.title}</h3>
+                  <p className="mt-1 max-w-[65ch] text-ink-2">{ev.detail}</p>
+                  {ev.link && (
+                    <a href={ev.link} target="_blank" rel="noreferrer" className="link mt-2 inline-block text-sm">
+                      Read the post <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                  {ev.image && (
+                    <Image src={ev.image} alt={ev.alt} width={1200} height={800} sizes="(min-width: 1024px) 50vw, 100vw" className="mt-4 aspect-[3/2] w-full max-w-xl border border-line object-cover" />
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section id="contact" copy={s.contact}>
+        {site.email && (
+          <a href={`mailto:${site.email}`} className="link font-display text-2xl break-all sm:text-4xl">
+            {site.email}
+          </a>
+        )}
+        {site.socials.length > 0 && (
+          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+            {site.socials.map((so) => (
+              <li key={so.label}>
+                <a href={so.href} target="_blank" rel="noreferrer" className="link">
+                  {so.label} <span aria-hidden>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+    </>
+  );
+}
