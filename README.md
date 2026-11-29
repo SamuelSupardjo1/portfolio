@@ -2,6 +2,9 @@
 
 Next.js 16 + Tailwind CSS 4. Semua isi situs ada di folder `content/`, jadi kamu tidak perlu menyentuh kode untuk mengganti teks.
 
+- Situs live: https://samuelsupardjo.vercel.app
+- Repo: https://github.com/SamuelSupardjo1/portfolio (private). Setiap push ke `main` otomatis di-deploy ulang oleh Vercel.
+
 - Desain dan aturannya: [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md)
 - Kebutuhan produk: [docs/PRD.md](docs/PRD.md)
 - Langkah deploy: [prompt-portofolio-samuel.md](prompt-portofolio-samuel.md), Bagian B
