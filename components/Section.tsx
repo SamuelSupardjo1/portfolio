@@ -5,12 +5,12 @@ export function Section({ id, copy, children }: { id: string; copy: Copy; childr
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl border-t border-line px-5 py-16 md:px-8 lg:py-24">
       <div className="grid gap-10 lg:grid-cols-12">
-        <header className="lg:col-span-3">
+        <header data-reveal className="lg:col-span-3">
           <h2 id={`${id}-title`} className="text-3xl">
             {copy.title}
           </h2>
           {copy.subtitle && <p className="mt-3 max-w-[40ch] text-ink-2">{copy.subtitle}</p>}
-          {copy.note && <p className="pen-note mt-6 -rotate-2">{copy.note}</p>}
+          {copy.note && <p className="pen-note pen-wiggle mt-6 -rotate-2">{copy.note}</p>}
         </header>
         <div className="lg:col-span-9">{children}</div>
       </div>

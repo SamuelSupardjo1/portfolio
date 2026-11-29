@@ -24,18 +24,18 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-5 pb-16 pt-14 md:px-8 lg:pb-24 lg:pt-24">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className={site.photo ? "lg:col-span-8" : "lg:col-span-11"}>
-            <p className="eyebrow">{site.role}</p>
-            <h1 className="mt-5 text-[length:var(--text-hero)] font-medium">
+            <p className="eyebrow hero-in">{site.role}</p>
+            <h1 className="hero-in mt-5 text-[length:var(--text-hero)] font-semibold [--d:120ms]">
               <Marked text={site.headline} />
             </h1>
-            <p className="mt-8 max-w-[60ch] text-lg text-ink-2">{site.intro}</p>
-            <p className="mt-4 text-sm text-ink-2">
+            <p className="hero-in mt-8 max-w-[60ch] text-lg text-ink-2 [--d:260ms]">{site.intro}</p>
+            <p className="hero-in mt-4 text-sm text-ink-2 [--d:340ms]">
               {site.location}
               {site.availability && <> · <span className="text-ink">{site.availability}</span></>}
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#work" className="inline-flex min-h-11 items-center bg-ink px-6 text-paper transition-colors duration-150 hover:bg-pen">
-                See my work <span aria-hidden className="ml-2">↓</span>
+            <div className="hero-in mt-10 flex flex-wrap gap-4 [--d:420ms]">
+              <a href="#work" className="group inline-flex min-h-11 items-center bg-ink px-6 text-paper transition-all duration-200 hover:-translate-y-0.5 hover:bg-pen">
+                See my work <span aria-hidden className="ml-2 transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
               </a>
               {site.email && (
                 <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center px-2">
@@ -46,9 +46,9 @@ export default function Home() {
           </div>
           {site.photo && (
             // Framed like a print clipped into the notebook, so the photo's own background doesn't clash with the paper.
-            <figure className="order-first w-28 rotate-2 border border-line bg-paper-2 p-1.5 sm:w-36 lg:order-none lg:col-span-4 lg:w-full lg:max-w-xs lg:justify-self-end lg:p-3">
+            <figure className="photo-in order-first w-28 rotate-2 transition-transform duration-500 ease-[var(--ease-pen)] hover:-rotate-1 hover:scale-[1.02] border border-line bg-paper-2 p-1.5 sm:w-36 lg:order-none lg:col-span-4 lg:w-full lg:max-w-xs lg:justify-self-end lg:p-3">
               <Image src={site.photo} alt={`Portrait of ${site.name}`} width={640} height={800} priority sizes="(min-width: 1024px) 20rem, 9rem" className="aspect-[4/5] w-full object-cover" />
-              <figcaption className="pen-note mt-2 hidden text-center text-base lg:block">
+              <figcaption className="pen-note mt-3 hidden text-center text-xl lg:block">
                 {site.name.split(" ")[0]}, {site.location.split(",")[0]}
               </figcaption>
             </figure>
@@ -72,7 +72,7 @@ export default function Home() {
 
       {featured.length > 0 && (
         <Section id="work" copy={s.work}>
-          <ul className="grid gap-6 md:grid-cols-2">
+          <ul data-stagger className="grid gap-6 md:grid-cols-2">
             {featured.map((p, i) => (
               <li key={p.slug} className={i === 0 && featured.length % 2 === 1 ? "md:col-span-2" : ""}>
                 <ProjectCard project={p} index={i} />
@@ -89,9 +89,9 @@ export default function Home() {
 
       {experience.length > 0 && (
         <Section id="experience" copy={s.experience}>
-          <ol className="divide-y divide-line border-y border-line">
+          <ol data-stagger className="divide-y divide-line border-y border-line">
             {experience.map((e) => (
-              <li key={`${e.org}-${e.role}`} className="grid gap-2 py-6 md:grid-cols-[11rem_1fr_12rem] md:gap-8">
+              <li key={`${e.org}-${e.role}`} className="group grid gap-2 py-6 md:grid-cols-[11rem_1fr_12rem] md:gap-8">
                 <p className="text-sm tabular-nums text-ink-2">
                   {formatMonth(e.start)} – {formatMonth(e.end)}
                   <br />
@@ -119,7 +119,7 @@ export default function Home() {
                   </Link>
                 </div>
                 {e.image && (
-                  <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="order-first aspect-[4/3] w-full border border-line object-cover md:order-none" />
+                  <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="order-first aspect-[4/3] w-full border border-line object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-[1.03] md:order-none" />
                 )}
               </li>
             ))}
@@ -129,11 +129,11 @@ export default function Home() {
 
       {focus.length > 0 && (
         <Section id="approach" copy={s.approach}>
-          <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+          <ul data-stagger className="grid gap-px border border-line bg-line md:grid-cols-3">
             {focus.map((f) => (
-              <li key={f.title} className="bg-paper p-6">
+              <li key={f.title} className="group bg-paper p-6">
                 {f.image && (
-                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className="mb-6 aspect-[4/3] w-full border border-line object-cover" />
+                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className="mb-6 aspect-[4/3] w-full border border-line object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]" />
                 )}
                 <h3 className="text-2xl">{f.title}</h3>
                 <p className="mt-3 text-ink-2">{f.body}</p>
@@ -145,7 +145,7 @@ export default function Home() {
 
       {(skills.length > 0 || site.education.length > 0) && (
         <Section id="toolkit" copy={s.toolkit}>
-          <div className="grid gap-8 sm:grid-cols-2">
+          <div data-stagger className="grid gap-8 sm:grid-cols-2">
             {skills.map((g) => (
               <div key={g.group}>
                 <h3 className="eyebrow">{g.group}</h3>
@@ -174,7 +174,7 @@ export default function Home() {
 
       {events.length > 0 && (
         <Section id="stage" copy={s.stage}>
-          <ul className="space-y-8">
+          <ul data-stagger className="space-y-8">
             {events.map((ev) => (
               <li key={ev.title} className="grid gap-1 md:grid-cols-[11rem_1fr] md:gap-8">
                 <p className="text-sm tabular-nums text-ink-2">{ev.date ? formatMonth(ev.date) : ""}</p>

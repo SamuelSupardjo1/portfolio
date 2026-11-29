@@ -9,8 +9,9 @@
   --color-ink-2: #4a5862;
   --color-pen: #b23a1e;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-display-face), system-ui, sans-serif;
+  --font-sans: var(--font-body-face), system-ui, sans-serif;
+  --font-hand: var(--font-hand-face), cursive;
 
   --text-hero: clamp(2.4rem, 5.5vw, 4.5rem);
   --ease-pen: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -29,8 +30,8 @@
   h2,
   h3 {
     @apply font-display;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
   }
   ::selection {
     @apply bg-pen text-paper;
@@ -48,7 +49,7 @@
   }
   /* Red-pen margin note: max one per section */
   .pen-note {
-    @apply font-display italic text-pen text-lg;
+    @apply font-hand font-bold text-pen text-2xl leading-none;
   }
   /* Underline that "draws" in once; static when reduced motion is on */
   .pen-mark {
@@ -89,6 +90,78 @@
   }
 }
 
+/* Motion (ui-ux-pro-max: scroll reveal + stagger list). Hidden-until-revealed only when JS is on, so content never stays invisible. */
+.js [data-reveal],
+.js [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms var(--ease-pen),
+    transform 700ms var(--ease-pen);
+  transition-delay: var(--stagger, 0ms);
+}
+.js [data-reveal].is-in,
+.js [data-stagger] > .is-in {
+  opacity: 1;
+  transform: none;
+}
+[data-stagger] > :nth-child(2) { --stagger: 80ms; }
+[data-stagger] > :nth-child(3) { --stagger: 160ms; }
+[data-stagger] > :nth-child(4) { --stagger: 240ms; }
+[data-stagger] > :nth-child(n + 5) { --stagger: 300ms; }
+
+.hero-in {
+  animation: rise-in 800ms var(--ease-pen) var(--d, 0ms) both;
+}
+.photo-in {
+  animation: photo-drop 1000ms var(--ease-pen) 200ms both;
+}
+.pen-wiggle {
+  transform-origin: left center;
+}
+.is-in .pen-wiggle {
+  animation: wiggle 700ms var(--ease-pen) 500ms both;
+}
+
+/* Reading progress bar: CSS scroll-driven animation, simply absent where unsupported. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--color-pen);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 60;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x auto linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes photo-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(10deg) scale(0.92);
+  }
+}
+@keyframes wiggle {
+  0% { opacity: 0; scale: 0.6; }
+  60% { opacity: 1; scale: 1.1; rotate: -6deg; }
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes pen-draw {
   from {
     background-size: 0% 0.09em;
@@ -104,5 +177,13 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .js [data-reveal],
+  .js [data-stagger] > * {
+    opacity: 1;
+    transform: none;
+  }
+  .scroll-progress {
+    display: none;
   }
 }

@@ -22,8 +22,9 @@ Sumber token ada di `app/globals.css` (`@theme`) dan dipakai sebagai kelas Tailw
 | `pen` | `#B23A1E` | Aksen "pena merah" | ≈ 7.9:1 |
 
 ### Tipografi
-- **Display:** Fraunces, serif hangat bernuansa buku pelajaran. Dipakai untuk judul, angka, dan catatan margin (italic).
-- **Teks:** IBM Plex Sans, jelas dan teknis.
+- **Display:** Space Grotesk, sans dengan karakter teknis yang khas. Dipakai untuk judul dan nama. (Dipilih dengan skill ui-ux-pro-max.)
+- **Teks:** DM Sans, ramah dan mudah dibaca.
+- **Tulisan tangan:** Caveat, hanya untuk catatan pena merah, seperti coretan guru.
 - Skala rasio 1.25: `sm 0.875` · `base 1` · `lg 1.25` · `xl 1.563` · `2xl 1.953` · `3xl 2.441` (rem). Hero memakai `clamp(2.4rem, 5.5vw, 4.5rem)`.
 - Line-height 1.6 untuk teks dan 1.1 untuk display. Tracking display `-0.02em`.
 - **Uppercase hanya untuk eyebrow** ("MODULE 02"): ukuran 0.75rem, tracking `0.14em`, dan tabular-nums.
@@ -34,7 +35,7 @@ Sumber token ada di `app/globals.css` (`@theme`) dan dipakai sebagai kelas Tailw
 - Grid desktop (≥ 1024px): 12 kolom, terdiri dari **margin 3 kolom** (eyebrow, judul, catatan) dan konten 9 kolom. Di mobile, margin ditumpuk di atas konten.
 - Radius `0` untuk kartu (kertas tidak bersudut bulat) dan `999px` untuk tag.
 - Border 1px warna `line`. **Tidak ada shadow.**
-- Motion: `150ms ease-out` untuk hover, dan `900ms cubic-bezier(.2,.7,.2,1)` untuk satu momen di hero (garis pena tergambar). Semua gerakan mati saat `prefers-reduced-motion`.
+- Motion: hero masuk bertahap (naik + fade, foto "jatuh" seperti ditempel), garis pena tergambar, setiap section muncul saat di-scroll (`data-reveal`) dan isi daftar muncul berurutan (`data-stagger`), kartu terangkat saat hover dengan gambar zoom, catatan pena "bergoyang" sekali, dan progress bar baca berwarna pen di atas. Easing `cubic-bezier(.2,.7,.2,1)`, 700ms untuk reveal. Semua gerakan mati saat `prefers-reduced-motion`, dan konten tidak pernah tersembunyi tanpa JavaScript.
 
 ## 3. Komponen
 | Komponen | Anatomi | Varian / state | A11y |
@@ -42,7 +43,7 @@ Sumber token ada di `app/globals.css` (`@theme`) dan dipakai sebagai kelas Tailw
 | **Navbar** | Nama (link ke `/`), link anchor, link email | Di mobile, link bisa digulir horizontal (tanpa hamburger, semuanya langsung terlihat) | `<nav aria-label>`, skip link ke `#main` |
 | **SectionHeader** | eyebrow → judul → subjudul → catatan pena (opsional) | Catatan tidak dirender kalau `note` kosong | Judul memakai `h2` |
 | **Hero** | peran, headline dengan frasa bergaris pena, intro, lokasi + ketersediaan, 2 tombol | Foto opsional | Headline memakai `h1` |
-| **ProofStrip** | Maksimal 4 sel berisi angka + label | — | `<dl>` |
+| **ProofStrip** | Maksimal 4 sel berisi angka + label (saat ini dikosongkan di `stats.ts`) | — | `<dl>` |
 | **Button** | teks + panah | `primary` (ink terisi), `ghost` (bergaris bawah). Hover: warna pen. Focus: outline pen 2px | Tinggi minimal 44px |
 | **Tag** | teks kecil, border `line`, sudut bulat penuh | — | — |
 | **ProjectCard** | nomor urut, judul, peran, ringkasan, tag, "Read case study" | Hover: latar `paper-2`, judul berwarna pen | Seluruh kartu adalah satu `<a>` |
@@ -65,4 +66,4 @@ Sumber token ada di `app/globals.css` (`@theme`) dan dipakai sebagai kelas Tailw
 | Peran 1 bulan digabung menjadi highlights | 10 baris timeline untuk event 1 bulan |
 | Kosongkan field supaya bagian itu hilang | Membiarkan link `#` atau "Lorem ipsum" |
 | Hierarki dibangun dari ukuran dan ruang | Menambah shadow, gradien, atau ikon supaya "lebih cantik" |
-| Animasi hanya di hero | Fade-up di setiap section |
+| Reveal halus saat scroll, offset kecil, dengan stagger | Animasi yang menghalangi membaca atau loop terus-menerus |

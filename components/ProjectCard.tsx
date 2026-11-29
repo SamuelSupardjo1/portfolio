@@ -7,10 +7,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col border border-line p-6 transition-colors duration-150 hover:bg-paper-2"
+      className="group flex h-full flex-col border border-line p-6 transition-all duration-300 ease-[var(--ease-pen)] hover:-translate-y-1 hover:border-ink hover:bg-paper-2"
     >
       {project.cover && (
-        <Image src={project.cover} alt="" width={1200} height={750} className="mb-6 aspect-[16/10] w-full border border-line object-cover" />
+        <div className="mb-6 overflow-hidden border border-line">
+          <Image src={project.cover} alt="" width={1200} height={750} className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-105" />
+        </div>
       )}
       <p className="eyebrow">
         {String(index + 1).padStart(2, "0")}
@@ -25,7 +27,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         ))}
       </ul>
       <span className="mt-auto pt-6 text-sm font-medium">
-        Read case study <span aria-hidden>→</span>
+        Read case study <span aria-hidden className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
       </span>
     </Link>
   );
