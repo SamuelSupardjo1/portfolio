@@ -1,5 +1,7 @@
 // Setiap skill tampil sebagai kartu ID di section Toolkit.
-// - icon: nama ikon dari simple-icons (https://simpleicons.org), mis. "siReact". Kosongkan = inisial.
+// - icon: nama ikon dari simple-icons (https://simpleicons.org), mis. "siReact";
+//   "/logos/<file>.svg" untuk logo resmi berwarna yang disimpan di public/logos/;
+//   "custom:<nama>" untuk ikon buatan sendiri di components/SkillCards.tsx (untuk teknik tanpa logo merek); kosongkan = inisial.
 export const skills = [
   {
     group: "Engineering",
@@ -17,37 +19,11 @@ export const skills = [
   {
     group: "AI & data",
     items: [
-      { name: "RAG pipelines" },
-      { name: "ChromaDB" },
-      { name: "BM25" },
+      { name: "RAG pipelines", icon: "custom:rag" },
+      { name: "ChromaDB", icon: "/logos/chroma.svg" }, // official logo from github.com/chroma-core/chroma
+      { name: "BM25", icon: "custom:ranking" },
       { name: "Ollama", icon: "siOllama" },
-      { name: "T5 (NLP)" },
-    ],
-  },
-  {
-    group: "Design",
-    items: [
-      { name: "Figma", icon: "siFigma" },
-      { name: "Design Thinking" },
-      { name: "User research" },
-      { name: "Usability testing" },
-    ],
-  },
-  {
-    group: "Education",
-    items: [
-      { name: "Curriculum design" },
-      { name: "Teacher evaluation" },
-      { name: "Teaching programming" },
-    ],
-  },
-  {
-    group: "Communication",
-    items: [
-      { name: "Marketing strategy" },
-      { name: "Public relations" },
-      { name: "Sponsorship & negotiation" },
-      { name: "MC & public speaking" },
+      { name: "T5 (NLP)", icon: "siGoogle" },
     ],
   },
 ];

@@ -8,7 +8,41 @@ type Item = Group["items"][number];
 const CARD_REM = 17; // card width + spacing, used to work out how many copies fill a row
 const ROW_REM = 170; // widest screen we expect (~2700px): half the track must be at least this wide
 
+// Hand-drawn icons for techniques that have no brand logo (24x24, stroke style).
+const CUSTOM: Record<string, React.ReactNode> = {
+  // document + magnifier: retrieve text, then generate
+  rag: (
+    <>
+      <path d="M6 3h8l4 4v6" />
+      <path d="M14 3v4h4" />
+      <path d="M6 3v18h6" />
+      <path d="M9 9h5M9 12h3" />
+      <circle cx="16.5" cy="17.5" r="3" />
+      <path d="M18.7 19.7 21 22" />
+    </>
+  ),
+  // ranked result bars, longest first
+  ranking: (
+    <>
+      <path d="M4 5h16M4 10h12M4 15h8M4 20h4" />
+    </>
+  ),
+};
+
 function Logo({ item }: { item: Item }) {
+  if (item.icon?.startsWith("/")) {
+    // Full-colour brand file: grey like the other logos until hover, then its real colours.
+    // eslint-disable-next-line @next/next/no-img-element -- tiny local SVG, no optimisation needed
+    return <img src={item.icon} alt="" aria-hidden className="size-8 brightness-[0.45] grayscale transition-[filter] duration-300 group-hover/card:brightness-100 group-hover/card:grayscale-0" />;
+  }
+  const custom = item.icon?.startsWith("custom:") ? CUSTOM[item.icon.slice(7)] : undefined;
+  if (custom) {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden className="size-8 fill-none stroke-ink stroke-[1.8] transition-[stroke] duration-300 [stroke-linecap:round] [stroke-linejoin:round] group-hover/card:stroke-pen">
+        {custom}
+      </svg>
+    );
+  }
   const icon = item.icon ? (icons as unknown as Record<string, SimpleIcon | undefined>)[item.icon] : undefined;
   if (icon) {
     return (

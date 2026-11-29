@@ -359,11 +359,6 @@ export default function Home() {
                 </ul>
               </>
             )}
-            <p className="mt-6 text-sm text-ink-2">
-              {site.location}
-              <br />
-              Jakarta time (WIB, UTC+7)
-            </p>
           </div>
         </div>
       </Section>
