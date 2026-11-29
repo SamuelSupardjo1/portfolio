@@ -7,8 +7,6 @@ cover: /projects/concepta.jpg
 coverStyle: browser
 featured: true
 order: 2
-links:
-  repo: https://github.com/SamuelSupardjo1/Concepta
 ---
 
 Thesis: *Intelligent Learning Assistant Berbasis Structure Chunking untuk Mendukung Pembelajaran Teori Pemrograman* (an intelligent learning assistant based on structure chunking, for learning programming theory), Universitas Tarumanagara.
