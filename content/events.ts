@@ -3,7 +3,7 @@
 export const events = [
   {
     date: "2026-08",
-    title: "Master of Ceremony, Young Coder World Cup DKI Jakarta Local Exhibition 2026",
+    title: "Master of Ceremonies, Young Coder World Cup DKI Jakarta Local Exhibition 2026",
     detail: "Hosted the programme from opening to awards and coordinated the run of show with the organising committee.",
     image: "/photos/ycwc-mc.jpg",
     alt: "Samuel hosting a panel on stage at the Young Coder World Cup 2026 exhibition",

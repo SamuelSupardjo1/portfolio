@@ -5,7 +5,7 @@ export const site = {
   // Kalimat besar di hero. Bagian di antara *bintang* diberi garis bawah pena merah.
   headline: "I build software for learning, and I *teach people how to build it*.",
   intro:
-    "Informatics student at Universitas Tarumanagara. I write full-stack code at Timedoor Academy, train the teachers who teach it, and run marketing at Alleyway Muse.",
+    "Informatics student at Universitas Tarumanagara. At Timedoor Academy I teach programming, train new teachers, and built the attendance system. I also run marketing at Alleyway Muse.",
   location: "West Jakarta, Indonesia",
   // Contoh: "Open to internships from June 2027." Kosong = tidak ditampilkan.
   availability: "",
