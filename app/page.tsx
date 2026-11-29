@@ -78,7 +78,7 @@ export default function Home() {
             {focus.map((f) => (
               <li key={f.title} className="group bg-paper p-6">
                 {f.image && (
-                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className="mb-6 aspect-[4/3] w-full border border-line object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]" />
+                  <Image src={f.image} alt={f.alt} width={900} height={675} sizes="(min-width: 768px) 30vw, 100vw" className={`mb-6 aspect-[4/3] w-full border border-line ${f.fit === "contain" ? "bg-paper-2 object-contain p-2" : "object-cover"} transition-transform duration-500 ease-[var(--ease-pen)] group-hover:-rotate-1 group-hover:scale-[1.03]`} />
                 )}
                 <h3 className="text-2xl">{f.title}</h3>
                 <p className="mt-3 text-ink-2">{f.body}</p>

@@ -81,7 +81,7 @@ export const stats = parse(
   "content/stats.ts",
 );
 export const focus = parse(
-  z.array(z.object({ title: z.string(), body: z.string(), image: z.string().optional(), alt: z.string().default("") })),
+  z.array(z.object({ title: z.string(), body: z.string(), image: z.string().optional(), alt: z.string().default(""), fit: z.enum(["cover", "contain"]).default("cover") })),
   rawFocus,
   "content/focus.ts",
 );
@@ -126,6 +126,8 @@ const projectSchema = z.object({
   summary: z.string().min(1),
   tags: z.array(z.string()).default([]),
   cover: z.string().default(""),
+  // "browser" = web app screenshot: shown whole in a browser frame instead of cropped.
+  coverStyle: z.enum(["crop", "browser"]).default("crop"),
   featured: z.boolean().default(false),
   order: z.number().default(99),
   draft: z.boolean().default(false),

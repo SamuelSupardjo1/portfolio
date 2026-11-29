@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/lib/content";
 import { Tag } from "@/components/Section";
+import { BrowserFrame } from "@/components/BrowserFrame";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
@@ -9,7 +10,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       href={`/projects/${project.slug}`}
       className="group flex h-full flex-col border border-line p-6 transition-all duration-300 ease-[var(--ease-pen)] hover:-translate-y-1 hover:border-ink hover:bg-paper-2"
     >
-      {project.cover && (
+      {project.cover && project.coverStyle === "browser" && (
+        <div className="mb-6">
+          <BrowserFrame src={project.cover} alt="" sizes="(min-width: 768px) 40vw, 100vw" zoom />
+        </div>
+      )}
+      {project.cover && project.coverStyle !== "browser" && (
         <div className="mb-6 overflow-hidden border border-line">
           <Image src={project.cover} alt="" width={1200} height={750} className="aspect-[16/10] w-full object-cover transition-transform duration-500 ease-[var(--ease-pen)] group-hover:scale-105" />
         </div>

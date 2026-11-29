@@ -4,6 +4,7 @@ role: Solo · undergraduate thesis
 summary: A study assistant that answers programming theory questions from nine course modules and cites the module and page for every answer. It runs on a local LLM, so there is no API cost.
 tags: [Python, RAG, ChromaDB, BM25, Ollama, Streamlit]
 cover: /projects/concepta.jpg
+coverStyle: browser
 featured: true
 order: 2
 links:
@@ -26,6 +27,12 @@ Students ask the same theory questions after every class. General chatbots give 
   - Requests for code, homework, or debugging are declined before retrieval runs.
   - Questions outside the material are declined when the top reranker score is below 0.795, a threshold calibrated with Youden's J.
   - An answer validator checks each answer against its context; if it fails, the user gets an extractive answer quoted from the module instead.
+
+![An answer in Concepta: an explanation of a Python concept, a "Verified (5 chunks)" badge, and the module and pages it came from](/projects/concepta-answer.jpg)
+
+![The Knowledge Base page listing the nine course modules, each with its page and chunk count](/projects/concepta-knowledge-base.jpg)
+
+![The three answer status badges: verified, material not available, and guardrail triggered](/projects/concepta-status-badges.jpg)
 
 ## Result
 

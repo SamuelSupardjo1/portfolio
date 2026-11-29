@@ -5,6 +5,7 @@ role: Product development intern · analysis, database design, full-stack
 summary: A web app for Timedoor Academy that tracks attendance, teaching sessions, and learning progress, with separate dashboards for admins, teachers, students, and parents.
 tags: [React, Tailwind CSS, Node.js, Express, PostgreSQL]
 cover: /projects/timedoor-attendance.jpg
+coverStyle: browser
 featured: true
 order: 1
 links:

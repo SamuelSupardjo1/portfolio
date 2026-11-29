@@ -5,6 +5,7 @@ export const focus = [
     title: "Build",
     body: "Full-stack web apps with React, Node.js, and PostgreSQL, plus retrieval systems in Python.",
     image: "/projects/timedoor-attendance.jpg",
+    fit: "contain", // screenshot: show the whole screen instead of cropping
     alt: "Teacher dashboard of the Timedoor Attendance System",
   },
   {

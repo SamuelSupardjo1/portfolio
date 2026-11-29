@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, linkLabels } from "@/lib/content";
 import { Tag } from "@/components/Section";
+import { BrowserFrame } from "@/components/BrowserFrame";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -52,7 +53,12 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </ul>
       )}
-      {project.cover && (
+      {project.cover && project.coverStyle === "browser" && (
+        <div className="mt-12">
+          <BrowserFrame src={project.cover} alt={`Screenshot of ${project.title}`} sizes="(min-width: 768px) 48rem, 100vw" priority />
+        </div>
+      )}
+      {project.cover && project.coverStyle !== "browser" && (
         <Image src={project.cover} alt={`Screenshot of ${project.title}`} width={1600} height={1000} className="mt-12 w-full border border-line" />
       )}
       <div className="prose-case mt-4 max-w-[65ch]" dangerouslySetInnerHTML={{ __html: project.html }} />
