@@ -43,6 +43,7 @@ const experienceSchema = z.array(
   z.object({
     start: ym,
     end: z.union([ym, z.literal("present")]),
+    slug: z.string().regex(/^[a-z0-9-]+$/, "Use lowercase letters, numbers and dashes"),
     role: z.string(),
     org: z.string(),
     summary: z.string(),
@@ -82,8 +83,21 @@ export const events = parse(
   "content/events.ts",
 ).sort((a, b) => (b.date ? toMonthIndex(b.date) : -1) - (a.date ? toMonthIndex(a.date) : -1));
 
-export const experience = parse(experienceSchema, rawExperience, "content/experience.ts")
-  .map((e) => ({ ...e, months: monthsBetween(e.start, e.end) }))
+// Markdown comes from our own repo, so rendering it as HTML is safe. TODO comments are stripped so they never ship.
+const renderMarkdown = (md: string) => marked.parse(md.replace(/<!--[\s\S]*?-->/g, ""), { async: false });
+
+// Full story for each experience lives in content/experience/<slug>.md (optional).
+const experienceDir = path.join(process.cwd(), "content/experience");
+const parsedExperience = parse(experienceSchema, rawExperience, "content/experience.ts");
+const dupe = parsedExperience.find((e, i) => parsedExperience.findIndex((o) => o.slug === e.slug) !== i);
+if (dupe) throw new Error(`Invalid content in content/experience.ts: slug "${dupe.slug}" is used twice`);
+
+export const experience = parsedExperience
+  .map((e) => {
+    const file = path.join(experienceDir, `${e.slug}.md`);
+    const html = fs.existsSync(file) ? renderMarkdown(fs.readFileSync(file, "utf8")) : "";
+    return { ...e, months: monthsBetween(e.start, e.end), html };
+  })
   .sort((a, b) => toMonthIndex(b.start) - toMonthIndex(a.start));
 
 // Projects: one Markdown file per project in content/projects. Filename = URL slug.
@@ -113,8 +127,7 @@ export const projects: Project[] = fs
   .map((file) => {
     const { data, content } = matter(fs.readFileSync(path.join(projectsDir, file), "utf8"));
     const meta = parse(projectSchema, data, `content/projects/${file}`);
-    // Markdown comes from our own repo, so rendering it as HTML is safe. TODO comments are stripped so they never ship.
-    return { ...meta, slug: file.replace(/\.md$/, ""), html: marked.parse(content.replace(/<!--[\s\S]*?-->/g, ""), { async: false }) };
+    return { ...meta, slug: file.replace(/\.md$/, ""), html: renderMarkdown(content) };
   })
   .filter((p) => !p.draft)
   .sort((a, b) => a.order - b.order);

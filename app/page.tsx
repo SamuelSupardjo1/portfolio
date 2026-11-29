@@ -97,7 +97,11 @@ export default function Home() {
                   <span className="text-xs">{formatDuration(e.months)}</span>
                 </p>
                 <div>
-                  <h3 className="text-xl">{e.role}</h3>
+                  <h3 className="text-xl">
+                    <Link href={`/experience/${e.slug}`} className="transition-colors duration-150 hover:text-pen">
+                      {e.role}
+                    </Link>
+                  </h3>
                   <p className="text-sm font-medium">{e.org}</p>
                   <p className="mt-2 max-w-[65ch] text-ink-2">{e.summary}</p>
                   {e.highlights && (
@@ -109,6 +113,9 @@ export default function Home() {
                       ))}
                     </ul>
                   )}
+                  <Link href={`/experience/${e.slug}`} className="link mt-3 inline-block text-sm" aria-label={`Read more about ${e.role} at ${e.org}`}>
+                    Read more →
+                  </Link>
                 </div>
                 {e.image && (
                   <Image src={e.image} alt={e.alt} width={800} height={600} sizes="(min-width: 768px) 12rem, 100vw" className="order-first aspect-[4/3] w-full border border-line object-cover md:order-none" />

@@ -71,9 +71,11 @@ Kalau ada isian yang salah format (misalnya tanggal ditulis `08-2026`), `npm run
 ### Menambah pengalaman
 Tambahkan satu objek di `content/experience.ts`:
 ```ts
-{ start: "2027-02", end: "present", role: "Software Engineer Intern", org: "Nama Perusahaan", summary: "Apa yang kamu kerjakan, dalam satu-dua kalimat." },
+{ start: "2027-02", end: "present", slug: "se-intern", role: "Software Engineer Intern", org: "Nama Perusahaan", summary: "Apa yang kamu kerjakan, dalam satu-dua kalimat." },
 ```
 Durasi ("1 yr 2 mos") dan urutannya dihitung otomatis.
+
+Setiap pengalaman punya halaman sendiri di `/experience/<slug>` (tombol "Read more" di timeline). Cerita lengkap dan fotonya ditulis di `content/experience/<slug>.md` memakai Markdown, sama seperti proyek. Foto taruh di `public/experience/<slug>/`. Kalau beberapa gambar ditulis di baris yang berurutan (tanpa baris kosong), gambar-gambar itu tampil berdampingan sebagai galeri.
 
 ### Menambah foto profil
 Simpan foto di `public/photo.jpg` (rasio 4:5, minimal 800×1000), lalu isi `photo: "/photo.jpg"` di `content/site.ts`.

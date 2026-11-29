@@ -1,11 +1,13 @@
 // Format tanggal "YYYY-MM". Untuk pekerjaan yang masih berjalan, isi end: "present".
 // Durasi dihitung otomatis. Urutan di situs: yang terbaru di atas.
+// "slug" = alamat halaman detail (/experience/<slug>). Cerita lengkap dan foto ada di content/experience/<slug>.md.
 // "image" opsional (taruh di public/experience/), "alt" = deskripsi foto.
 export const experience = [
   {
     start: "2026-08",
     end: "present",
     role: "Teacher Trainer",
+    slug: "teacher-trainer",
     image: "/experience/teacher-trainer.jpg",
     alt: "Opening slide of a Timedoor teacher training session, Understanding the Learning Journey day 2",
     org: "Timedoor Academy",
@@ -16,6 +18,7 @@ export const experience = [
     start: "2026-01",
     end: "2026-07",
     role: "Curriculum Assistant & Product Development Intern",
+    slug: "curriculum-intern",
     image: "/experience/curriculum-intern.jpg",
     alt: "Lesson editor in the Timedoor curriculum system showing game development lessons",
     org: "Timedoor Academy",
@@ -26,6 +29,7 @@ export const experience = [
     start: "2025-03",
     end: "present",
     role: "Programming Teacher",
+    slug: "programming-teacher",
     image: "/experience/programming-teacher.jpg",
     alt: "Samuel with the Timedoor teaching team under a sign reading Don't Just Play a Game, Make One",
     org: "Timedoor Academy",
@@ -36,6 +40,7 @@ export const experience = [
     start: "2025-03",
     end: "present",
     role: "Chief Marketing Officer",
+    slug: "alleyway-muse",
     image: "/experience/alleyway-muse.jpg",
     alt: "Iced coffee being poured in an Alleyway Muse promotional video",
     org: "Alleyway Muse",
@@ -46,6 +51,7 @@ export const experience = [
     start: "2025-05",
     end: "2025-08",
     role: "Marketing Team",
+    slug: "marketing-untar",
     image: "/experience/marketing-untar.jpg",
     alt: "Samuel presenting UNTAR study programmes to a high school class",
     org: "Universitas Tarumanagara",
@@ -55,6 +61,7 @@ export const experience = [
     start: "2024-07",
     end: "2025-07",
     role: "Head of Public Relations",
+    slug: "bem-fti",
     image: "/experience/bem-fti.jpg",
     alt: "BEM FTI UNTAR board in front of the Tarumanagara sign",
     org: "BEM FTI UNTAR",
@@ -71,6 +78,7 @@ export const experience = [
     start: "2023-11",
     end: "2026-01",
     role: "Student Tutor",
+    slug: "study-lounge",
     image: "/experience/study-lounge.jpg",
     alt: "Samuel with the Study Lounge tutors",
     org: "Study Lounge",
@@ -80,6 +88,7 @@ export const experience = [
     start: "2023-05",
     end: "2023-07",
     role: "Salesperson",
+    slug: "advance-indonesia",
     image: "/experience/advance-indonesia.jpg",
     alt: "Samuel with the Advance Indonesia sales team at their massage chair booth at PRJ",
     org: "Advance Indonesia",
