@@ -22,7 +22,7 @@ export const site = {
   // Ditampilkan di section Contact sebagai "Good reasons to write". Kosongkan [] untuk menyembunyikan.
   contactTopics: [
     "Software engineering and EdTech product roles",
-    "Coding workshops and teacher training for schools",
+    "Private coding tutoring, one-on-one or in small groups, from primary school to adults",
     "MC or speaking at tech and education events",
   ],
   // Section Education. "progress" (opsional) = bulan mulai & perkiraan lulus ("YYYY-MM"); bar dan "Year X of Y"
