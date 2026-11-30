@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, DM_Sans, Caveat } from "next/font/google";
 import { site } from "@/lib/content";
 import { Nav } from "@/components/Nav";
@@ -9,6 +9,8 @@ import "./globals.css";
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display-face", weight: ["400", "500", "600", "700"] });
 const body = DM_Sans({ subsets: ["latin"], variable: "--font-body-face" });
 const hand = Caveat({ subsets: ["latin"], variable: "--font-hand-face", weight: ["500", "700"] });
+
+export const viewport: Viewport = { themeColor: "#f5f1e8" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

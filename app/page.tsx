@@ -42,7 +42,7 @@ export default function Home() {
                 See my work <span aria-hidden className="ml-2 transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
               </a>
               {site.email && (
-                <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center px-2">
+                <a href={`mailto:${site.email}`} className="link inline-flex min-h-11 items-center">
                   {site.email}
                 </a>
               )}
@@ -120,7 +120,7 @@ export default function Home() {
                 </p>
                 <div>
                   <h3 className="text-xl">
-                    <Link href={`/experience/${e.slug}`} className="transition-colors duration-150 hover:text-pen">
+                    <Link href={`/experience/${e.slug}`} className="-my-2.5 inline-block py-2.5 transition-colors duration-150 hover:text-pen">
                       {e.role}
                     </Link>
                   </h3>
@@ -135,7 +135,7 @@ export default function Home() {
                       ))}
                     </ul>
                   )}
-                  <Link href={`/experience/${e.slug}`} className="link mt-3 inline-block text-sm" aria-label={`Read more about ${e.role} at ${e.org}`}>
+                  <Link href={`/experience/${e.slug}`} className="link mt-1 inline-flex min-h-11 items-center text-sm" aria-label={`Read more about ${e.role} at ${e.org}`}>
                     Read more →
                   </Link>
                 </div>
@@ -195,7 +195,7 @@ export default function Home() {
                       <h3 className="mt-1 text-xl leading-snug">{ev.title}</h3>
                       <p className="mt-2 text-sm text-ink-2">{ev.detail}</p>
                       {ev.link && (
-                        <a href={ev.link} target="_blank" rel="noreferrer" className="link mt-auto inline-block pt-3 text-sm">
+                        <a href={ev.link} target="_blank" rel="noreferrer" className="link mt-auto inline-flex min-h-11 items-center self-start pt-1 text-sm">
                           Read the post <span aria-hidden>↗</span>
                         </a>
                       )}
@@ -218,7 +218,7 @@ export default function Home() {
             ))}
           </ul>
           {projects.length > featured.length && (
-            <Link href="/projects" className="link mt-8 inline-block">
+            <Link href="/projects" className="link mt-6 inline-flex min-h-11 items-center">
               All projects →
             </Link>
           )}
@@ -274,7 +274,7 @@ export default function Home() {
                 </div>
                 <div className={`flex flex-1 flex-col p-6 md:p-8 ${ed.image ? "pt-14 md:pt-14" : ""}`}>
                   <p className="eyebrow tabular-nums">{ed.years}</p>
-                  <h3 className="mt-2 text-3xl">{ed.school}</h3>
+                  <h3 className="mt-2 text-2xl">{ed.school}</h3>
                   <p className="mt-1 text-ink-2">{ed.program}</p>
                   {ed.progress && (
                     <div className="mt-6">

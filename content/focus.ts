@@ -5,9 +5,9 @@ export const focus = [
   {
     title: "Build",
     body: "Full-stack web apps with React, Node.js, and PostgreSQL, plus retrieval systems in Python.",
-    image: "/projects/timedoor-attendance.jpg",
+    image: "/projects/timedoor-attendance-classes.jpg",
     fit: "contain", // screenshot: show the whole screen instead of cropping
-    alt: "Teacher dashboard of the Timedoor Attendance System",
+    alt: "Class list for administrators in the Timedoor Attendance System",
     href: "/projects/timedoor-attendance", // where clicking the picture goes
   },
   {
@@ -20,8 +20,8 @@ export const focus = [
   {
     title: "Communicate",
     body: "Marketing, PR, sponsorship, and hosting events.",
-    image: "/photos/communicate-podium.jpg",
-    alt: "Samuel speaking at a podium as Chief Executive of a BEM FTI UNTAR event",
-    href: "/experience/bem-fti",
+    image: "/photos/ycwc-mc.jpg",
+    alt: "Samuel hosting a panel on stage at the Young Coder World Cup 2026 exhibition",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7518724692715892736/",
   },
 ];
